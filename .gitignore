@@ -1,0 +1,25 @@
+# 类脑知识库 .gitignore
+
+# 密钥
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 数据库（本地数据不上传）
+data/
+
+# 内部文档（含敏感内容）
+docs/cnc_programming_guide.txt
+docs/mastercam_guide.txt
+docs/xiaomi_plugin_knowledge.txt
+
+# IDE
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db

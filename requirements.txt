@@ -1,0 +1,32 @@
+# 类脑知识库 - 依赖
+# pip install -r requirements.txt
+
+# ── 核心（必装）─────────────────────────
+kuzu>=0.11              # 嵌入式图数据库
+chromadb>=0.5           # 向量存储
+langchain-core>=0.3     # LLM 调用抽象层
+langchain-openai>=0.2   # DeepSeek API（OpenAI 兼容）
+openai>=1.0             # langchain-openai 依赖
+fastapi>=0.110          # API 服务
+uvicorn>=0.27           # ASGI 服务器
+pydantic>=2.0           # 数据验证
+python-dotenv>=1.0      # 环境变量加载
+requests>=2.31          # HTTP 请求（记忆演化用）
+
+# ── 文档处理（选装，入库用）──────────────
+pymupdf>=1.23           # PDF 解析（fitz）
+
+# ── Full 配置额外依赖（选装）─────────────
+# 
+# ▸ GPU Embedding（二选一）
+# sentence-transformers>=2.0  # 本地 embedding（免费，需 GPU）
+#
+# ▸ 向量搜索升级
+# leann-core>=0.1         # GPU 加速近似最近邻搜索（替代 ChromaDB 向量层）
+#
+# ▸ 图数据库升级（需额外安装 Neo4j Server）
+# neo4j>=5.0              # Python 驱动（比 Kuzu 支持全文索引 + Cypher 全功能）
+#
+# 注意：Neo4j 需单独安装 Java 17+ 和 Neo4j Server（非 pip 包）
+# Docker: docker run -p 7474:7474 -p 7687:7687 neo4j:5
+# 安装后修改 config.py → GRAPH_BACKEND="neo4j"
